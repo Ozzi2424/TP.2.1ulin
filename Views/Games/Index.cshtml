@@ -1,0 +1,40 @@
+﻿@model IEnumerable<TP._2._1.Models.Game>
+
+@{
+    ViewData["Title"] = "Список игр";
+}
+
+<h2>Список игр</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Создать новую игру</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Жанр</th>
+            <th>Цена</th>
+            <th>Копии</th>
+            <th>Дата выхода</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.Genre)</td>
+                <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                <td>@Html.DisplayFor(modelItem => item.Copies)</td>
+                <td>@Html.DisplayFor(modelItem => item.ReleaseDate)</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Детали</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Редактировать</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
